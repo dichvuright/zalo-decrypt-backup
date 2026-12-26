@@ -10,3 +10,6 @@
 - **Quét máy & Cô lập đa tài khoản**:
   - Tự nhận diện tất cả phiên bản Zalo trên **macOS** (`/Applications/Zalo*.app`, `~/Applications/Zalo*.app`) và **Windows** (`%LOCALAPPDATA%\Programs\Zalo*`, `Program Files`, `Zalo.exe`).
   - Hỗ trợ nhiều profile (`--user-data-dir`) và tự cô lập PID theo từng instance để không làm gián đoạn các phiên bản Zalo khác đang chạy.
+- **Bắt `dkey` tự động qua MITM Proxy**:
+  - Hỗ trợ chứng chỉ động theo host có đồng bộ luồng, xử lý `chunked`/`gzip`/`deflate`, `204`/`304`, và WebSocket `101 Switching Protocols`.
+  - Hiển thị tiến trình 4 giai đoạn, telemetry kết nối, hỗ trợ hủy sạch và tự động khôi phục Zalo về chế độ thường.
