@@ -16,3 +16,6 @@
 - **Giải mã chuẩn Zalo PC V2 & V1**:
   - Giải mã `.zl.zip` (V2: `SHA256(dkey)` + IV `"zie" + dkey[:13]`) và `.zip` (V1: `EVP_BytesToKey_MD5(SHA256(dkey))`), kiểm tra `ustar` TAR và giải nén an toàn chống path traversal.
   - Trên Windows đóng gói chạy thuần **Node.js** tích hợp sẵn (không cần cài Python hay OpenSSL CLI).
+- **Trình phân tích dữ liệu tích hợp**:
+  - Thống kê tổng quan hội thoại, phân bố loại tin nhắn, top người gửi, biểu đồ hoạt động theo ngày/giờ và định dạng tệp.
+  - Duyệt hội thoại, tìm kiếm & lọc tin nhắn, soi JSON gốc, xuất **JSON / CSV (UTF-8 BOM) / TXT**, xem trước tệp `.zdb`/`.json`/ảnh (`.jxl` hỗ trợ decode PNG trực tiếp trên macOS).
