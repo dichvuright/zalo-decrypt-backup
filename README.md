@@ -13,3 +13,6 @@
 - **Bắt `dkey` tự động qua MITM Proxy**:
   - Hỗ trợ chứng chỉ động theo host có đồng bộ luồng, xử lý `chunked`/`gzip`/`deflate`, `204`/`304`, và WebSocket `101 Switching Protocols`.
   - Hiển thị tiến trình 4 giai đoạn, telemetry kết nối, hỗ trợ hủy sạch và tự động khôi phục Zalo về chế độ thường.
+- **Giải mã chuẩn Zalo PC V2 & V1**:
+  - Giải mã `.zl.zip` (V2: `SHA256(dkey)` + IV `"zie" + dkey[:13]`) và `.zip` (V1: `EVP_BytesToKey_MD5(SHA256(dkey))`), kiểm tra `ustar` TAR và giải nén an toàn chống path traversal.
+  - Trên Windows đóng gói chạy thuần **Node.js** tích hợp sẵn (không cần cài Python hay OpenSSL CLI).
