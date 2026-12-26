@@ -38,3 +38,14 @@
 ## Cài đặt nhanh
 
 Tải bộ cài đặt cho **Windows** (`.exe` Setup, `.exe` Portable, `.msi`) hoặc **macOS** (`.dmg`, `.pkg`, `.zip`) tại trang **Releases**, hoặc xem chi tiết xử lý SmartScreen / Gatekeeper trong [docs/INSTALLERS.md](docs/INSTALLERS.md).
+
+---
+
+## Chạy phát triển & Build từ mã nguồn
+
+```sh
+cd electron_app
+npm install
+npm run build        # Kiểm tra TypeScript + build giao diện Vite
+npm start            # Khởi chạy ứng dụng Electron
+```
