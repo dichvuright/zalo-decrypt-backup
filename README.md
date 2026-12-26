@@ -32,3 +32,9 @@
 | Định dạng backup | `.zl.zip` (V2), `.zip` (V1) | `.zl.zip` (V2), `.zip` (V1) |
 | Cơ sở dữ liệu tin nhắn | `.zdb` (V4 NDJSON), `.zb` (V0 XOR) | `.zdb` (V4 NDJSON), `.zb` (V0 XOR) |
 | Bộ cài phát hành | `.dmg`, `.pkg`, `.zip` | Setup `.exe` (NSIS), Portable `.exe`, `.msi` |
+
+---
+
+## Cài đặt nhanh
+
+Tải bộ cài đặt cho **Windows** (`.exe` Setup, `.exe` Portable, `.msi`) hoặc **macOS** (`.dmg`, `.pkg`, `.zip`) tại trang **Releases**, hoặc xem chi tiết xử lý SmartScreen / Gatekeeper trong [docs/INSTALLERS.md](docs/INSTALLERS.md).
