@@ -19,3 +19,5 @@
 - **Trình phân tích dữ liệu tích hợp**:
   - Thống kê tổng quan hội thoại, phân bố loại tin nhắn, top người gửi, biểu đồ hoạt động theo ngày/giờ và định dạng tệp.
   - Duyệt hội thoại, tìm kiếm & lọc tin nhắn, soi JSON gốc, xuất **JSON / CSV (UTF-8 BOM) / TXT**, xem trước tệp `.zdb`/`.json`/ảnh (`.jxl` hỗ trợ decode PNG trực tiếp trên macOS).
+- **Giao diện shadcn/ui phẳng Dark & White**:
+  - Dựng trên chuẩn `shadcn/ui dashboard-01` với hai chế độ Dark (`#09090b`) và White (`#ffffff`), không sử dụng gradient, hỗ trợ macOS `hiddenInset` native và responsive từ `520px` đến desktop.
