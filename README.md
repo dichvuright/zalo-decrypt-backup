@@ -66,3 +66,9 @@ npm run build:installers  # Tạo toàn bộ bộ cài macOS & Windows .exe
 - [Kiến trúc hệ thống & IPC Contract](docs/ARCHITECTURE.md)
 - [Lịch sử phiên bản (Changelog)](CHANGELOG.md)
 - [Giấy phép MIT](LICENSE)
+
+---
+
+## Lưu ý miễn trừ trách nhiệm
+
+Công cụ chỉ phục vụ mục đích sao lưu, khôi phục và kiểm tra dữ liệu cá nhân thuộc quyền sở hữu hợp pháp của người dùng trên thiết bị của chính mình.
