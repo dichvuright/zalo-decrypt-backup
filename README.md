@@ -21,3 +21,14 @@
   - Duyệt hội thoại, tìm kiếm & lọc tin nhắn, soi JSON gốc, xuất **JSON / CSV (UTF-8 BOM) / TXT**, xem trước tệp `.zdb`/`.json`/ảnh (`.jxl` hỗ trợ decode PNG trực tiếp trên macOS).
 - **Giao diện shadcn/ui phẳng Dark & White**:
   - Dựng trên chuẩn `shadcn/ui dashboard-01` với hai chế độ Dark (`#09090b`) và White (`#ffffff`), không sử dụng gradient, hỗ trợ macOS `hiddenInset` native và responsive từ `520px` đến desktop.
+
+---
+
+## Nền tảng & Định dạng hỗ trợ
+
+| Thành phần | macOS (`arm64` / `x64`) | Windows (`x64`) |
+| --- | --- | --- |
+| Backend thực thi | Python 3 stdlib + OpenSSL + `sips` (kèm fallback Node.js) | Thuần Node.js 20 tích hợp sẵn |
+| Định dạng backup | `.zl.zip` (V2), `.zip` (V1) | `.zl.zip` (V2), `.zip` (V1) |
+| Cơ sở dữ liệu tin nhắn | `.zdb` (V4 NDJSON), `.zb` (V0 XOR) | `.zdb` (V4 NDJSON), `.zb` (V0 XOR) |
+| Bộ cài phát hành | `.dmg`, `.pkg`, `.zip` | Setup `.exe` (NSIS), Portable `.exe`, `.msi` |
