@@ -49,3 +49,10 @@ npm install
 npm run build        # Kiểm tra TypeScript + build giao diện Vite
 npm start            # Khởi chạy ứng dụng Electron
 ```
+
+Đóng gói bộ cài đặt:
+```sh
+npm run build:mac         # Tạo .dmg, .pkg, .zip (macOS arm64)
+npm run build:win         # Tạo Setup .exe & Portable .exe (Windows x64)
+npm run build:installers  # Tạo toàn bộ bộ cài macOS & Windows .exe
+```
