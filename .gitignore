@@ -1,0 +1,48 @@
+# Sensitive user backups, extracted data, keys, and local certificates
+backup_zalo*
+*.zl.zip
+*.zl
+*_extracted/
+*_ext/
+extracted/
+captured_dkey.json
+*.zdb
+*.zb
+*.jxl
+*.tar
+zkc_ca.pem
+*.pem
+*.crt
+*.key
+*.csr
+
+# Local reference archives / folders
+zca-js-main/
+zca-js-main.zip
+
+# Dependencies & bundled local runtimes
+node_modules/
+electron_app/node/
+electron_app/node.tar.xz
+
+# Build outputs & release installers
+electron_app/dist/
+electron_app/release/
+rust_app/target/
+*.dmg
+*.pkg
+*.exe
+*.msi
+
+# OS, editor, logs, and environment files
+.DS_Store
+Thumbs.db
+.screenshots/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.tsbuildinfo
+.env*
+.vite/
