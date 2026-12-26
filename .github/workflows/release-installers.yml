@@ -1,0 +1,101 @@
+name: Build & Release Installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Installers (MSI, NSIS, Portable)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: electron_app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: electron_app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer bundle
+        run: npm run build
+
+      - name: Build Windows installers (MSI + NSIS + Portable)
+        run: npx electron-builder --win msi nsis portable --x64 -c.win.signAndEditExecutable=true
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: |
+            electron_app/release/*.exe
+            electron_app/release/*.msi
+            electron_app/release/*.blockmap
+          if-no-files-found: error
+
+      - name: Attach Windows installers to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            electron_app/release/*.exe
+            electron_app/release/*.msi
+
+  build-macos:
+    name: Build macOS Installers (DMG, PKG, ZIP)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: electron_app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: electron_app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build renderer bundle
+        run: npm run build
+
+      - name: Build macOS installers (DMG + PKG + ZIP)
+        run: npx electron-builder --mac dmg pkg zip --arm64 --x64
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-installers
+          path: |
+            electron_app/release/*.dmg
+            electron_app/release/*.pkg
+            electron_app/release/*.zip
+            electron_app/release/*.blockmap
+          if-no-files-found: error
+
+      - name: Attach macOS installers to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            electron_app/release/*.dmg
+            electron_app/release/*.pkg
+            electron_app/release/*.zip
