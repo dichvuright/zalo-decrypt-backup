@@ -77,8 +77,11 @@ jobs:
       - name: Build renderer bundle
         run: npm run build
 
-      - name: Build macOS installers (DMG + PKG + ZIP)
-        run: npx electron-builder --mac dmg pkg zip --arm64 --x64 --publish never
+      - name: Build macOS installers (arm64 — DMG + PKG + ZIP)
+        run: npx electron-builder --mac dmg pkg zip --arm64 --publish never
+
+      - name: Build macOS installers (x64 — DMG + PKG + ZIP)
+        run: npx electron-builder --mac dmg pkg zip --x64 --publish never
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4

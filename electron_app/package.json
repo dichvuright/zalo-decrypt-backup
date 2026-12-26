@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Zalo Key Capture - bat dkey & giai ma backup Zalo",
+  "author": "Zalo Key Capture Contributors",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
