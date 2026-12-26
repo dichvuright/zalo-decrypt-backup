@@ -56,3 +56,13 @@ npm run build:mac         # Tạo .dmg, .pkg, .zip (macOS arm64)
 npm run build:win         # Tạo Setup .exe & Portable .exe (Windows x64)
 npm run build:installers  # Tạo toàn bộ bộ cài macOS & Windows .exe
 ```
+
+---
+
+## Tài liệu chi tiết
+
+- [Hướng dẫn sử dụng từng bước](docs/USER_GUIDE.md)
+- [Hướng dẫn cài đặt & Build bộ cài đặt](docs/INSTALLERS.md)
+- [Kiến trúc hệ thống & IPC Contract](docs/ARCHITECTURE.md)
+- [Lịch sử phiên bản (Changelog)](CHANGELOG.md)
+- [Giấy phép MIT](LICENSE)
